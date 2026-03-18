@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ClerkProvider, SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,13 +23,48 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // return (
+  //   <html lang="en">
+  //     <body
+  //       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+  //     >
+  //       <ClerkProvider>
+  //         <header>
+  //           <Show when="signed-out">
+  //             <SignInButton />
+  //             <SignUpButton />
+  //           </Show>
+  //           <Show when="signed-in">
+  //             <UserButton />
+  //           </Show>
+  //         </header>
+  //         {children}
+  //       </ClerkProvider>
+  //     </body>
+  //   </html>
+  // );
+
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
-    </html>
+    <ClerkProvider>
+      <html lang="en">
+        <body
+          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        >
+          <header className="flex justify-between items-center p-4">
+            <h1 className="text-xl font-bold">Lifting Diary</h1>
+            <div>              
+              <Show when="signed-out">
+                <SignInButton mode="modal" />
+                <SignUpButton mode="modal" />
+              </Show>
+              <Show when="signed-in">
+                <UserButton />
+              </Show>
+            </div>
+            
+          </header>
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }
